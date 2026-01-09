@@ -1,0 +1,15 @@
+{
+  "name": "Custom Line Chart",
+  "description": "A highly customizable line chart extension with configurable line styles, colors, widths, interpolation methods, and data point shapes.",
+  "type": "visualization",
+  "version": "1.0.0",
+  "icon": "line-chart",
+  "author": "Qlik UI",
+  "homepage": "",
+  "keywords": "qlik-sense, visualization, line-chart, customizable",
+  "license": "MIT",
+  "repository": "",
+  "dependencies": {
+    "qlik-sense": ">=3.0.x"
+  }
+}
