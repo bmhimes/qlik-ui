@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Line Chart Demo - Qlik UI</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+    <div class="demo-container">
+        <header class="demo-header">
+            <h1>Custom Line Chart Extension Demo</h1>
+            <p>A highly customizable line chart with configurable line styles, colors, widths, interpolation methods, and data point shapes.</p>
+        </header>
+
+        <main class="demo-main">
+            <div class="chart-container" id="chartContainer">
+                <div class="chart-wrapper" id="chartWrapper"></div>
+            </div>
+
+            <aside class="controls-panel">
+                <h2>Chart Controls</h2>
+
+                <section class="control-section">
+                    <h3>Data View</h3>
+                    <div class="control-group">
+                        <label for="dateRange">Date Range:</label>
+                        <select id="dateRange">
+                            <option value="30">Last 30 Days (2023)</option>
+                            <option value="90">Last 90 Days (2023)</option>
+                            <option value="180">Last 6 Months (2023)</option>
+                            <option value="365" selected>Full Year (2023)</option>
+                            <option value="monthly">Monthly Aggregates (All Years)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Measures to Display:</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" id="showSales" checked> Sales</label>
+                            <label><input type="checkbox" id="showOrders"> Orders</label>
+                            <label><input type="checkbox" id="showUnits"> Units</label>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h3>Line 1: Sales</h3>
+                    <div class="control-group">
+                        <label for="line1Color">Color:</label>
+                        <input type="text" id="line1Color" value="#4477AA" placeholder="e.g., #4477AA, red">
+                    </div>
+                    <div class="control-group">
+                        <label for="line1Width">Width: <span id="line1WidthVal">2</span>px</label>
+                        <input type="range" id="line1Width" min="0.5" max="8" step="0.5" value="2">
+                    </div>
+                    <div class="control-group">
+                        <label for="line1Style">Style:</label>
+                        <select id="line1Style">
+                            <option value="solid" selected>Solid</option>
+                            <option value="dashed">Dashed</option>
+                            <option value="dotted">Dotted</option>
+                            <option value="dashdot">Dash-Dot</option>
+                            <option value="dashdotdot">Dash-Dot-Dot</option>
+                            <option value="longdash">Long Dash</option>
+                            <option value="shortdash">Short Dash</option>
+                            <option value="shortdot">Short Dot</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="line1Interpolation">Interpolation:</label>
+                        <select id="line1Interpolation">
+                            <option value="linear" selected>Straight (Linear)</option>
+                            <option value="step">Step (Centered)</option>
+                            <option value="stepBefore">Step Before</option>
+                            <option value="stepAfter">Step After</option>
+                            <option value="basis">Smooth (Basis)</option>
+                            <option value="cardinal">Smooth (Cardinal)</option>
+                            <option value="monotone">Smooth (Monotone)</option>
+                            <option value="catmullRom">Smooth (Catmull-Rom)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="line1PointShape">Point Shape:</label>
+                        <select id="line1PointShape">
+                            <option value="none">None</option>
+                            <option value="circle" selected>Circle (Filled)</option>
+                            <option value="circleOpen">Circle (Open)</option>
+                            <option value="square">Square (Filled)</option>
+                            <option value="squareOpen">Square (Open)</option>
+                            <option value="triangle">Triangle (Filled)</option>
+                            <option value="triangleOpen">Triangle (Open)</option>
+                            <option value="triangleDown">Triangle Down (Filled)</option>
+                            <option value="triangleDownOpen">Triangle Down (Open)</option>
+                            <option value="diamond">Diamond (Filled)</option>
+                            <option value="diamondOpen">Diamond (Open)</option>
+                            <option value="cross">Cross</option>
+                            <option value="plus">Plus</option>
+                            <option value="star">Star</option>
+                            <option value="hexagon">Hexagon (Filled)</option>
+                            <option value="hexagonOpen">Hexagon (Open)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="line1PointSize">Point Size: <span id="line1PointSizeVal">6</span>px</label>
+                        <input type="range" id="line1PointSize" min="2" max="16" step="1" value="6">
+                    </div>
+                </section>
+
+                <section class="control-section" id="line2Controls" style="display: none;">
+                    <h3>Line 2: Orders</h3>
+                    <div class="control-group">
+                        <label for="line2Color">Color:</label>
+                        <input type="text" id="line2Color" value="#EE6677" placeholder="e.g., #EE6677, green">
+                    </div>
+                    <div class="control-group">
+                        <label for="line2Width">Width: <span id="line2WidthVal">2</span>px</label>
+                        <input type="range" id="line2Width" min="0.5" max="8" step="0.5" value="2">
+                    </div>
+                    <div class="control-group">
+                        <label for="line2Style">Style:</label>
+                        <select id="line2Style">
+                            <option value="solid" selected>Solid</option>
+                            <option value="dashed">Dashed</option>
+                            <option value="dotted">Dotted</option>
+                            <option value="dashdot">Dash-Dot</option>
+                            <option value="dashdotdot">Dash-Dot-Dot</option>
+                            <option value="longdash">Long Dash</option>
+                            <option value="shortdash">Short Dash</option>
+                            <option value="shortdot">Short Dot</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="line2Interpolation">Interpolation:</label>
+                        <select id="line2Interpolation">
+                            <option value="linear" selected>Straight (Linear)</option>
+                            <option value="step">Step (Centered)</option>
+                            <option value="stepBefore">Step Before</option>
+                            <option value="stepAfter">Step After</option>
+                            <option value="basis">Smooth (Basis)</option>
+                            <option value="cardinal">Smooth (Cardinal)</option>
+                            <option value="monotone">Smooth (Monotone)</option>
+                            <option value="catmullRom">Smooth (Catmull-Rom)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="line2PointShape">Point Shape:</label>
+                        <select id="line2PointShape">
+                            <option value="none">None</option>
+                            <option value="circle">Circle (Filled)</option>
+                            <option value="circleOpen">Circle (Open)</option>
+                            <option value="square" selected>Square (Filled)</option>
+                            <option value="squareOpen">Square (Open)</option>
+                            <option value="triangle">Triangle (Filled)</option>
+                            <option value="triangleOpen">Triangle (Open)</option>
+                            <option value="triangleDown">Triangle Down (Filled)</option>
+                            <option value="triangleDownOpen">Triangle Down (Open)</option>
+                            <option value="diamond">Diamond (Filled)</option>
+                            <option value="diamondOpen">Diamond (Open)</option>
+                            <option value="cross">Cross</option>
+                            <option value="plus">Plus</option>
+                            <option value="star">Star</option>
+                            <option value="hexagon">Hexagon (Filled)</option>
+                            <option value="hexagonOpen">Hexagon (Open)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="line2PointSize">Point Size: <span id="line2PointSizeVal">6</span>px</label>
+                        <input type="range" id="line2PointSize" min="2" max="16" step="1" value="6">
+                    </div>
+                </section>
+
+                <section class="control-section" id="line3Controls" style="display: none;">
+                    <h3>Line 3: Units</h3>
+                    <div class="control-group">
+                        <label for="line3Color">Color:</label>
+                        <input type="text" id="line3Color" value="#228833" placeholder="e.g., #228833, blue">
+                    </div>
+                    <div class="control-group">
+                        <label for="line3Width">Width: <span id="line3WidthVal">2</span>px</label>
+                        <input type="range" id="line3Width" min="0.5" max="8" step="0.5" value="2">
+                    </div>
+                    <div class="control-group">
+                        <label for="line3Style">Style:</label>
+                        <select id="line3Style">
+                            <option value="solid" selected>Solid</option>
+                            <option value="dashed">Dashed</option>
+                            <option value="dotted">Dotted</option>
+                            <option value="dashdot">Dash-Dot</option>
+                            <option value="dashdotdot">Dash-Dot-Dot</option>
+                            <option value="longdash">Long Dash</option>
+                            <option value="shortdash">Short Dash</option>
+                            <option value="shortdot">Short Dot</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="line3Interpolation">Interpolation:</label>
+                        <select id="line3Interpolation">
+                            <option value="linear" selected>Straight (Linear)</option>
+                            <option value="step">Step (Centered)</option>
+                            <option value="stepBefore">Step Before</option>
+                            <option value="stepAfter">Step After</option>
+                            <option value="basis">Smooth (Basis)</option>
+                            <option value="cardinal">Smooth (Cardinal)</option>
+                            <option value="monotone">Smooth (Monotone)</option>
+                            <option value="catmullRom">Smooth (Catmull-Rom)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="line3PointShape">Point Shape:</label>
+                        <select id="line3PointShape">
+                            <option value="none">None</option>
+                            <option value="circle">Circle (Filled)</option>
+                            <option value="circleOpen">Circle (Open)</option>
+                            <option value="square">Square (Filled)</option>
+                            <option value="squareOpen">Square (Open)</option>
+                            <option value="triangle" selected>Triangle (Filled)</option>
+                            <option value="triangleOpen">Triangle (Open)</option>
+                            <option value="triangleDown">Triangle Down (Filled)</option>
+                            <option value="triangleDownOpen">Triangle Down (Open)</option>
+                            <option value="diamond">Diamond (Filled)</option>
+                            <option value="diamondOpen">Diamond (Open)</option>
+                            <option value="cross">Cross</option>
+                            <option value="plus">Plus</option>
+                            <option value="star">Star</option>
+                            <option value="hexagon">Hexagon (Filled)</option>
+                            <option value="hexagonOpen">Hexagon (Open)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="line3PointSize">Point Size: <span id="line3PointSizeVal">6</span>px</label>
+                        <input type="range" id="line3PointSize" min="2" max="16" step="1" value="6">
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h3>Chart Settings</h3>
+                    <div class="control-group">
+                        <label for="chartTitle">Chart Title:</label>
+                        <input type="text" id="chartTitle" value="Daily Sales Performance">
+                    </div>
+                    <div class="control-group">
+                        <label><input type="checkbox" id="showLegend" checked> Show Legend</label>
+                    </div>
+                    <div class="control-group">
+                        <label for="legendPosition">Legend Position:</label>
+                        <select id="legendPosition">
+                            <option value="top" selected>Top</option>
+                            <option value="bottom">Bottom</option>
+                            <option value="left">Left</option>
+                            <option value="right">Right</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label><input type="checkbox" id="showXGrid"> Show X Grid Lines</label>
+                    </div>
+                    <div class="control-group">
+                        <label><input type="checkbox" id="showYGrid" checked> Show Y Grid Lines</label>
+                    </div>
+                    <div class="control-group">
+                        <label for="gridColor">Grid Color:</label>
+                        <input type="text" id="gridColor" value="#E0E0E0" placeholder="e.g., #E0E0E0">
+                    </div>
+                    <div class="control-group">
+                        <label><input type="checkbox" id="enableAnimation" checked> Enable Animation</label>
+                    </div>
+                    <div class="control-group">
+                        <label for="animationDuration">Animation Duration: <span id="animationDurationVal">750</span>ms</label>
+                        <input type="range" id="animationDuration" min="100" max="2000" step="50" value="750">
+                    </div>
+                </section>
+
+                <button id="refreshChart" class="refresh-btn">Refresh Chart</button>
+            </aside>
+        </main>
+
+        <footer class="demo-footer">
+            <p>Qlik Sense Custom Line Chart Extension Demo | Data: Synthetic 3-Year Daily Sales (2021-2023)</p>
+        </footer>
+    </div>
+
+    <div class="line-chart-tooltip" id="tooltip"></div>
+
+    <script src="demo.js"></script>
+</body>
+</html>
