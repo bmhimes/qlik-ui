@@ -1,0 +1,157 @@
+/* Qlik Sense Custom Line Chart Styles */
+
+.qlik-line-chart {
+    width: 100%;
+    height: 100%;
+    font-family: 'QlikView Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+.line-chart-svg {
+    display: block;
+}
+
+/* Chart Title */
+.chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    fill: #333333;
+}
+
+/* Axes */
+.x-axis,
+.y-axis {
+    font-size: 11px;
+}
+
+.x-axis path,
+.x-axis line,
+.y-axis path,
+.y-axis line {
+    stroke: #CCCCCC;
+}
+
+.x-axis text,
+.y-axis text {
+    fill: #666666;
+}
+
+/* Axis Labels */
+.axis-label {
+    font-size: 12px;
+    font-weight: 500;
+    fill: #333333;
+}
+
+/* Grid Lines */
+.grid line {
+    stroke-opacity: 0.7;
+}
+
+.grid path {
+    stroke-width: 0;
+}
+
+/* Lines */
+.line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Data Points */
+.point {
+    cursor: pointer;
+    transition: transform 0.15s ease-out;
+}
+
+.point:hover {
+    transform: scale(1.3);
+}
+
+/* Legend */
+.legend {
+    font-size: 11px;
+}
+
+.legend-text {
+    fill: #333333;
+    font-size: 11px;
+}
+
+/* Tooltip */
+.line-chart-tooltip {
+    position: absolute;
+    padding: 10px 14px;
+    background-color: rgba(50, 50, 50, 0.95);
+    color: #ffffff;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'QlikView Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+    z-index: 10000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    max-width: 250px;
+    line-height: 1.5;
+}
+
+.line-chart-tooltip strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* No Data Message */
+.no-data-message {
+    font-size: 14px;
+    fill: #999999;
+    font-style: italic;
+}
+
+/* Selection styles for Qlik integration */
+.qlik-line-chart.selecting .point {
+    opacity: 0.5;
+}
+
+.qlik-line-chart.selecting .point.selected {
+    opacity: 1;
+}
+
+.qlik-line-chart.selecting .line {
+    opacity: 0.3;
+}
+
+.qlik-line-chart.selecting .line.selected {
+    opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .chart-title {
+        font-size: 14px;
+    }
+
+    .x-axis,
+    .y-axis {
+        font-size: 10px;
+    }
+
+    .legend-text {
+        font-size: 10px;
+    }
+
+    .axis-label {
+        font-size: 11px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .line-chart-tooltip {
+        display: none !important;
+    }
+
+    .qlik-line-chart {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
